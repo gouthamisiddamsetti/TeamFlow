@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TeamFlow | Create Account</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #25345c, #526db5);
+            padding: 20px;
+        }
+
+        .signup-card {
+            background: white;
+            width: 100%;
+            max-width: 440px;
+            padding: 38px;
+            border-radius: 16px;
+            box-shadow: 0 12px 35px #00000030;
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 32px;
+            font-weight: bold;
+            color: #25345c;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #68748b;
+            margin-bottom: 28px;
+        }
+
+        h2 {
+            color: #25345c;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 16px;
+            border: 1px solid #d9deea;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: 2px solid #4059a5;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #4059a5;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #293e80;
+        }
+
+        #message {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 22px;
+            color: #68748b;
+        }
+
+        a {
+            color: #4059a5;
+            font-weight: bold;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="signup-card">
+
+        <div class="logo">TeamFlow</div>
+
+        <p class="subtitle">
+            Agile Project Management Platform
+        </p>
+
+        <h2>Create Your Account</h2>
+
+        <form id="signupForm">
+
+            <input
+                type="text"
+                id="name"
+                placeholder="Enter your full name"
+                required
+            >
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+                required
+            >
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Create password (minimum 8 characters)"
+                minlength="8"
+                required
+            >
+
+            <button type="submit">Create Account</button>
+
+        </form>
+
+        <p id="message"></p>
+
+        <div class="login-link">
+            Already have an account?
+            <a href="/login.html">Login</a>
+        </div>
+
+    </div>
+
+    <script>
+        const signupForm = document.getElementById("signupForm");
+        const message = document.getElementById("message");
+
+        signupForm.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+
+            message.textContent = "Creating your account...";
+            message.style.color = "#4059a5";
+
+            try {
+
+                const response = await fetch("/api/auth/signup", {
+                    method: "POST",
+                    credentials: "same-origin",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        name: name,
+                        email: email,
+                        password: password
+                    })
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.message || "Signup failed");
+                }
+
+                message.textContent =
+                    "Account created successfully! Redirecting to login...";
+
+                message.style.color = "green";
+
+                signupForm.reset();
+
+                setTimeout(function() {
+                    window.location.href = "/login.html";
+                }, 1500);
+
+            } catch (error) {
+
+                message.textContent = error.message;
+                message.style.color = "red";
+
+            }
+        });
+    </script>
+
+</body>
+</html>

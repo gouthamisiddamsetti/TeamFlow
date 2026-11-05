@@ -1,0 +1,1423 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TeamFlow | Agile Project Management</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+            color: #26324a;
+        }
+
+        header {
+            background: #25345c;
+            color: white;
+            padding: 22px 35px;
+        }
+
+        header h1 {
+            font-size: 26px;
+        }
+
+        header p {
+            margin-top: 6px;
+            color: #d4dcf0;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat, .panel {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #0000000c;
+        }
+
+        .stat h2 {
+            color: #52658d;
+            font-size: 15px;
+        }
+
+        .stat p {
+            font-size: 30px;
+            font-weight: bold;
+            margin-top: 10px;
+            color: #25345c;
+        }
+
+        .forms {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+        /* ALIGN CREATE FORM CARDS */
+.forms > .panel {
+    display: flex;
+    flex-direction: column;
+}
+
+.forms > .panel form {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.forms > .panel form button[type="submit"] {
+    margin-top: auto;
+    align-self: flex-start;
+}
+
+        h3 {
+            margin-bottom: 16px;
+            color: #25345c;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 11px;
+            margin-bottom: 10px;
+            border: 1px solid #d9deea;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        button {
+            background: #4059a5;
+            color: white;
+            border: none;
+            padding: 11px 16px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #293e80;
+        }
+        /* DELETE BUTTON STYLING */
+.delete-button {
+    background: #dc3545;
+    color: white;
+    margin-top: 10px;
+    padding: 8px 14px;
+}
+
+.delete-button:hover {
+    background: #b02a37;
+}
+
+        .board {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .column {
+            background: #e9edf6;
+            padding: 14px;
+            border-radius: 10px;
+            min-height: 180px;
+        }
+
+        .column h3 {
+            font-size: 15px;
+        }
+
+        .task-card, .story-card, .project-card {
+            background: white;
+            padding: 13px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 7px #0000000a;
+        }
+
+        .task-card p, .story-card p, .project-card p {
+            font-size: 13px;
+            color: #68748b;
+            margin-top: 7px;
+        }
+
+        .task-card select {
+            margin-top: 10px;
+            margin-bottom: 0;
+        }
+
+        .section {
+            margin-bottom: 28px;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        /* NOTIFICATION BELL */
+
+        .notification-area {
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .notification-bell {
+            position: relative;
+            background: white;
+            color: #25345c;
+            border: 1px solid #d9deea;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            padding: 0;
+            font-size: 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .notification-bell:hover {
+            background: #e9edf6;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            min-width: 20px;
+            height: 20px;
+            padding: 0 5px;
+            border-radius: 12px;
+            background: #e53935;
+            color: white;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #25345c;
+        }
+
+        .notification-badge.hidden {
+            display: none;
+        }
+
+        /* NOTIFICATION DROPDOWN */
+
+        .notification-panel {
+            display: none;
+            position: absolute;
+            top: 55px;
+            right: 0;
+            width: min(360px, calc(100vw - 40px));
+            max-height: 420px;
+            overflow-y: auto;
+            background: white;
+            color: #26324a;
+            border: 1px solid #d9deea;
+            border-radius: 12px;
+            box-shadow: 0 8px 28px #00000025;
+            z-index: 1000;
+        }
+
+        .notification-panel.open {
+            display: block;
+        }
+
+        .notification-panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 15px;
+            border-bottom: 1px solid #e9edf6;
+        }
+
+        .notification-panel-header h3 {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        .notification-refresh {
+            padding: 7px 10px;
+            font-size: 12px;
+        }
+
+        .notification-item {
+            padding: 13px 15px;
+            border-bottom: 1px solid #eef1f6;
+        }
+
+        .notification-item.unread {
+            background: #f0f4ff;
+            border-left: 4px solid #4059a5;
+        }
+
+        .notification-item p {
+            font-size: 13px;
+            line-height: 1.45;
+            overflow-wrap: anywhere;
+        }
+
+        .notification-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-top: 9px;
+            color: #68748b;
+            font-size: 11px;
+        }
+
+        .notification-read-button {
+            padding: 6px 9px;
+            font-size: 11px;
+        }
+
+        .notification-empty {
+            padding: 22px 15px;
+            text-align: center;
+            color: #68748b;
+            font-size: 13px;
+        }
+
+        @media(max-width: 850px) {
+            .forms, .board {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 550px) {
+            .forms, .board, .stats {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="header-content">
+
+    <!-- LEFT SIDE: BRAND AND USER -->
+    <div class="header-brand">
+        <h1>TeamFlow</h1>
+        <p>Agile Project Management & Team Productivity Platform</p>
+        <p id="welcomeUser" style="margin-top:8px; color:#ffffff;">
+            Welcome!
+        </p>
+    </div>
+
+    <!-- RIGHT SIDE: NOTIFICATIONS AND LOGOUT -->
+    <div class="header-actions">
+
+        <!-- Notification Bell -->
+        <div class="notification-area">
+
+            <button
+                type="button"
+                id="notificationBell"
+                class="notification-bell"
+                aria-label="Open notifications"
+                aria-expanded="false"
+                title="Notifications">
+
+                &#128276;
+
+                <span id="notificationBadge"
+                      class="notification-badge hidden">0</span>
+            </button>
+
+            <!-- Notification Dropdown -->
+            <div id="notificationPanel" class="notification-panel">
+
+                <div class="notification-panel-header">
+                    <h3>Notifications</h3>
+
+                    <button
+                        type="button"
+                        id="refreshNotifications"
+                        class="notification-refresh">
+                        Refresh
+                    </button>
+                </div>
+
+                <div id="notificationsList">
+                    <div class="notification-empty">
+                        Loading notifications...
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Logout Button -->
+        <button
+            type="button"
+            id="logoutButton"
+            class="logout-button">
+            Logout
+        </button>
+
+    </div>
+
+</div>
+</header>
+
+<div class="container">
+
+    <p id="message" class="message"></p>
+
+    <!-- DASHBOARD STATISTICS -->
+    <div class="stats">
+
+        <div class="stat">
+            <h2>Total Projects</h2>
+            <p id="projectCount">0</p>
+        </div>
+
+        <div class="stat">
+            <h2>Total Stories</h2>
+            <p id="storyCount">0</p>
+        </div>
+
+        <div class="stat">
+            <h2>Total Tasks</h2>
+            <p id="taskCount">0</p>
+        </div>
+
+    </div>
+
+    <!-- CREATE FORMS -->
+    <div class="forms">
+
+        <div class="panel">
+            <h3>Create Project</h3>
+
+            <form id="projectForm">
+
+                <input id="projectName"
+                       placeholder="Project name"
+                       required>
+
+                <textarea id="projectDescription"
+                          placeholder="Project description"></textarea>
+
+                <button type="submit">Add Project</button>
+
+            </form>
+        </div>
+
+        <div class="panel">
+            <h3>Create User Story</h3>
+
+            <form id="storyForm">
+
+                <select id="storyProject" required>
+                    <option value="">Select Project</option>
+                </select>
+
+                <input id="storyTitle"
+                       placeholder="Story title"
+                       required>
+
+                <textarea id="storyDescription"
+                          placeholder="Story description"></textarea>
+
+                <select id="storyPriority">
+                    <option value="LOW">Low Priority</option>
+                    <option value="MEDIUM" selected>Medium Priority</option>
+                    <option value="HIGH">High Priority</option>
+                </select>
+
+                <button type="submit">Add Story</button>
+
+            </form>
+        </div>
+
+        <div class="panel">
+            <h3>Create Task</h3>
+
+            <form id="taskForm">
+
+                <select id="taskStory" required>
+                    <option value="">Select Story</option>
+                </select>
+                <label for="taskAssignee">Assign To</label>
+<select id="taskAssignee">
+    <option value="">Select Team Member</option>
+</select>
+
+                <input id="taskTitle"
+                       placeholder="Task title"
+                       required>
+
+                <textarea id="taskDescription"
+                          placeholder="Task description"></textarea>
+
+                <input id="taskDueDate" type="date">
+
+                <button type="submit">Add Task</button>
+
+            </form>
+        </div>
+
+    </div>
+
+    <!-- PROJECTS -->
+    <div class="section panel">
+        <h3>Projects</h3>
+        <div id="projectsList">Loading projects...</div>
+    </div>
+
+    <!-- USER STORIES -->
+    <div class="section panel">
+        <h3>User Stories</h3>
+        <div id="storiesList">Loading stories...</div>
+    </div>
+
+    <!-- KANBAN TASK BOARD -->
+    <div class="section">
+
+        <h3>Task Board</h3>
+
+        <div class="board">
+
+            <div class="column">
+                <h3>To Do</h3>
+                <div id="TODO"></div>
+            </div>
+
+            <div class="column">
+                <h3>In Progress</h3>
+                <div id="IN_PROGRESS"></div>
+            </div>
+
+            <div class="column">
+                <h3>Review</h3>
+                <div id="REVIEW"></div>
+            </div>
+
+            <div class="column">
+                <h3>Done</h3>
+                <div id="DONE"></div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+    const API = "/api";
+
+    let projects = [];
+    let stories = [];
+    let tasks = [];
+
+    // TEST USER ID
+    // Currently using user ID 1 from the Swagger notification test.
+    let CURRENT_USER_ID = null;
+    let currentUser = null;
+
+    /* COMMON MESSAGE */
+
+    function showMessage(message) {
+
+        document.getElementById("message").textContent = message;
+
+        setTimeout(() => {
+            document.getElementById("message").textContent = "";
+        }, 3000);
+    }
+
+    /* COMMON API REQUEST */
+
+    async function request(url, options = {}) {
+
+        const response = await fetch(url, {
+
+            ...options,
+
+            headers: {
+                "Content-Type": "application/json",
+                ...(options.headers || {})
+            }
+        });
+
+        if (!response.ok) {
+            throw new Error("Request failed: " + response.status);
+        }
+
+        const type = response.headers.get("content-type") || "";
+
+        return type.includes("application/json")
+            ? response.json()
+            : response.text();
+    }
+
+    /* ==================================
+       NOTIFICATION FUNCTIONALITY
+    ================================== */
+
+    // Load unread notification count
+
+    async function loadUnreadCount() {
+
+        try {
+
+            const result = await request(
+                API + "/notifications/user/" +
+                CURRENT_USER_ID + "/unread-count"
+            );
+
+            const badge =
+                document.getElementById("notificationBadge");
+
+            const count = Number(result.unreadCount || 0);
+
+            badge.textContent =
+                count > 99 ? "99+" : String(count);
+
+            badge.classList.toggle("hidden", count === 0);
+
+        } catch (error) {
+
+            console.error(
+                "Unable to load unread notification count:",
+                error
+            );
+        }
+    }
+
+    // Load notifications for the current user
+
+    async function loadNotifications() {
+
+        const list =
+            document.getElementById("notificationsList");
+
+        try {
+
+            const notifications = await request(
+                API + "/notifications/user/" + CURRENT_USER_ID
+            );
+
+            renderNotifications(notifications);
+
+            await loadUnreadCount();
+
+        } catch (error) {
+
+            list.textContent =
+                "Unable to load notifications. Please try again.";
+
+            console.error(
+                "Unable to load notifications:",
+                error
+            );
+        }
+    }
+
+    // Display notifications
+
+    function renderNotifications(notifications) {
+
+        const list =
+            document.getElementById("notificationsList");
+
+        list.innerHTML = "";
+
+        if (!notifications || notifications.length === 0) {
+
+            const empty = document.createElement("div");
+
+            empty.className = "notification-empty";
+
+            empty.textContent =
+                "You're all caught up. No notifications yet.";
+
+            list.appendChild(empty);
+
+            return;
+        }
+
+        notifications.forEach(notification => {
+
+            const item = document.createElement("div");
+
+            item.className =
+                "notification-item" +
+                (Number(notification.is_read) === 0
+                    ? " unread"
+                    : "");
+
+            const message = document.createElement("p");
+
+            message.textContent =
+                notification.message || "New notification";
+
+            const meta = document.createElement("div");
+
+            meta.className = "notification-meta";
+
+            const details = document.createElement("span");
+
+            details.textContent =
+                (notification.type || "GENERAL") +
+                (notification.created_at
+                    ? " • " + notification.created_at
+                    : "");
+
+            meta.appendChild(details);
+
+            // Show Mark as Read button for unread notifications
+
+            if (Number(notification.is_read) === 0) {
+
+                const readButton =
+                    document.createElement("button");
+
+                readButton.type = "button";
+
+                readButton.className =
+                    "notification-read-button";
+
+                readButton.textContent = "Mark as read";
+
+                readButton.addEventListener("click", async () => {
+
+                    try {
+
+                        await request(
+                            API + "/notifications/" +
+                            notification.id + "/read",
+                            {
+                                method: "PUT"
+                            }
+                        );
+
+                        showMessage(
+                            "Notification marked as read!"
+                        );
+
+                        await loadNotifications();
+
+                    } catch (error) {
+
+                        showMessage(
+                            "Unable to mark notification as read."
+                        );
+
+                        console.error(error);
+                    }
+                });
+
+                meta.appendChild(readButton);
+
+            } else {
+
+                const readLabel = document.createElement("span");
+
+                readLabel.textContent = "Read";
+
+                meta.appendChild(readLabel);
+            }
+
+            item.append(message, meta);
+
+            list.appendChild(item);
+        });
+    }
+
+    // Open and close notification dropdown
+
+    function toggleNotificationPanel() {
+
+        const panel =
+            document.getElementById("notificationPanel");
+
+        const bell =
+            document.getElementById("notificationBell");
+
+        const isOpen = panel.classList.toggle("open");
+
+        bell.setAttribute(
+            "aria-expanded",
+            String(isOpen)
+        );
+
+        if (isOpen) {
+            loadNotifications();
+        }
+    }
+
+    document.getElementById("notificationBell")
+        .addEventListener(
+            "click",
+            toggleNotificationPanel
+        );
+
+    // Refresh button
+
+    document.getElementById("refreshNotifications")
+        .addEventListener(
+            "click",
+            loadNotifications
+        );
+
+    // Close notification dropdown when clicking outside
+
+    document.addEventListener("click", event => {
+
+        const area =
+            document.querySelector(".notification-area");
+
+        const panel =
+            document.getElementById("notificationPanel");
+
+        const bell =
+            document.getElementById("notificationBell");
+
+        if (!area.contains(event.target)) {
+
+            panel.classList.remove("open");
+
+            bell.setAttribute("aria-expanded", "false");
+        }
+    });
+
+    /* ==================================
+       LOAD MAIN DASHBOARD
+    ================================== */
+
+    async function loadDashboard() {
+
+        try {
+
+            [projects, stories, tasks] = await Promise.all([
+
+                request(API + "/projects"),
+
+                request(API + "/stories"),
+
+                request(API + "/tasks")
+
+            ]);
+
+            document.getElementById("projectCount")
+                .textContent = projects.length;
+
+            document.getElementById("storyCount")
+                .textContent = stories.length;
+
+            document.getElementById("taskCount")
+                .textContent = tasks.length;
+
+            renderProjects();
+
+            renderStories();
+
+            renderTasks();
+
+            populateDropdowns();
+
+            await loadUnreadCount();
+
+        } catch (error) {
+
+            showMessage(
+                "Unable to load data. Please check the server."
+            );
+
+            console.error(error);
+        }
+    }
+
+    /* ==================================
+       PROJECTS
+    ================================== */
+
+    function renderProjects() {
+
+        const container =
+            document.getElementById("projectsList");
+
+        container.innerHTML = "";
+
+        projects.forEach(project => {
+
+            const card = document.createElement("div");
+
+            card.className = "project-card";
+
+            const title = document.createElement("strong");
+
+            title.textContent = project.name;
+
+            const description = document.createElement("p");
+
+            description.textContent =
+                project.description || "";
+
+            // Delete Project Button
+const deleteButton = document.createElement("button");
+
+deleteButton.type = "button";
+deleteButton.textContent = "Delete";
+deleteButton.className = "delete-button";
+
+deleteButton.addEventListener("click", async () => {
+    const confirmDelete = confirm(
+        "Are you sure you want to delete this project?"
+    );
+
+    if (!confirmDelete) return;
+
+    try {
+        await request(API + "/projects/" + project.id, {
+            method: "DELETE"
+        });
+
+        showMessage("Project deleted successfully!");
+        await loadDashboard();
+
+    } catch (error) {
+        showMessage("Unable to delete project.");
+        console.error(error);
+    }
+});
+
+card.append(title, description, deleteButton);
+
+container.appendChild(card);
+        });
+
+        if (!projects.length) {
+
+            container.textContent =
+                "No projects available.";
+        }
+    }
+
+    /* ==================================
+       USER STORIES
+    ================================== */
+
+    function renderStories() {
+
+        const container =
+            document.getElementById("storiesList");
+
+        container.innerHTML = "";
+
+        stories.forEach(story => {
+
+            const card = document.createElement("div");
+
+            card.className = "story-card";
+
+            const title = document.createElement("strong");
+
+            title.textContent = story.title;
+
+            const description = document.createElement("p");
+
+            description.textContent =
+                (story.description || "") +
+                " | Priority: " +
+                story.priority;
+
+            card.append(title, description);
+
+            container.appendChild(card);
+        });
+
+        if (!stories.length) {
+
+            container.textContent =
+                "No stories available.";
+        }
+    }
+
+    /* ==================================
+       KANBAN TASK BOARD
+    ================================== */
+
+    function renderTasks() {
+
+        ["TODO", "IN_PROGRESS", "REVIEW", "DONE"]
+            .forEach(status => {
+
+                document.getElementById(status).innerHTML = "";
+
+            });
+
+        tasks.forEach(task => {
+
+            const column =
+                document.getElementById(task.status);
+
+            if (!column) return;
+
+            const card = document.createElement("div");
+
+            card.className = "task-card";
+
+            const title = document.createElement("strong");
+
+            title.textContent = task.title;
+
+            const description = document.createElement("p");
+
+            description.textContent =
+                task.description || "";
+
+const assignee = document.createElement("p");
+
+assignee.textContent =
+    "Assigned To: " + (task.assigned_name || "Unassigned");
+
+            const dueDate = document.createElement("p");
+
+            dueDate.textContent =
+                "Due: " + (task.due_date || "Not set");
+
+            const select = document.createElement("select");
+
+            ["TODO", "IN_PROGRESS", "REVIEW", "DONE"]
+                .forEach(value => {
+
+                    const option =
+                        document.createElement("option");
+
+                    option.value = value;
+
+                    option.textContent =
+                        value.replace("_", " ");
+
+                    select.appendChild(option);
+                });
+
+            select.value = task.status;
+
+            // Update task status
+
+            select.addEventListener("change", async () => {
+
+                try {
+
+                    await request(
+                        API + "/tasks/" + task.id,
+                        {
+                            method: "PUT",
+
+                            body: JSON.stringify({
+
+                                title: task.title,
+
+                                description:
+                                    task.description || "",
+
+                                status: select.value,
+
+                                dueDate: task.due_date || ""
+                            })
+                        }
+                    );
+
+                    showMessage("Task status updated!");
+
+                    await loadDashboard();
+
+                } catch (error) {
+
+                    showMessage(
+                        "Unable to update task."
+                    );
+
+                    console.error(error);
+                }
+            });
+            card.append(
+                title,
+                description,
+                assignee,
+                dueDate,
+                select
+            );
+
+            column.appendChild(card);
+        });
+    }
+
+    /* ==================================
+       DROPDOWN POPULATION
+    ================================== */
+
+    function populateDropdowns() {
+
+        const projectSelect =
+            document.getElementById("storyProject");
+
+        const storySelect =
+            document.getElementById("taskStory");
+
+        projectSelect.innerHTML =
+            '<option value="">Select Project</option>';
+
+        storySelect.innerHTML =
+            '<option value="">Select Story</option>';
+
+        projects.forEach(project => {
+
+            const option = document.createElement("option");
+
+            option.value = project.id;
+
+            option.textContent = project.name;
+
+            projectSelect.appendChild(option);
+        });
+
+        stories.forEach(story => {
+
+            const option = document.createElement("option");
+
+            option.value = story.id;
+
+            option.textContent = story.title;
+
+            storySelect.appendChild(option);
+        });
+    }
+    // LOAD TEAM MEMBERS WHEN A STORY IS SELECTED
+async function loadTaskAssignees() {
+
+    const storyId = Number(
+        document.getElementById("taskStory").value
+    );
+
+    const assigneeSelect =
+        document.getElementById("taskAssignee");
+
+    assigneeSelect.innerHTML =
+        '<option value="">Select Team Member</option>';
+
+    const selectedStory = stories.find(
+        story => Number(story.id) === storyId
+    );
+
+    if (!selectedStory) return;
+
+    const projectId =
+        selectedStory.project_id || selectedStory.projectId;
+
+    if (!projectId) {
+        showMessage("Unable to identify the selected project's ID.");
+        return;
+    }
+
+    try {
+        const members = await request(
+            API + "/projects/" + projectId + "/members"
+        );
+
+        members.forEach(member => {
+            const option = document.createElement("option");
+
+            option.value = member.id;
+            option.textContent =
+                member.name + " (" + member.role + ")";
+
+            assigneeSelect.appendChild(option);
+        });
+
+    } catch (error) {
+        console.error("Unable to load team members:", error);
+        showMessage("Unable to load project members.");
+    }
+}
+
+// Load members whenever the selected story changes
+document.getElementById("taskStory")
+    .addEventListener("change", loadTaskAssignees);
+    
+
+    /* ==================================
+       CREATE PROJECT
+    ================================== */
+
+    document.getElementById("projectForm")
+        .addEventListener("submit", async event => {
+
+            event.preventDefault();
+
+            try {
+
+                await request(
+                    API + "/projects",
+                    {
+                        method: "POST",
+
+                        body: JSON.stringify({
+
+                            name:
+                                document.getElementById(
+                                    "projectName"
+                                ).value,
+
+                            description:
+                                document.getElementById(
+                                    "projectDescription"
+                                ).value
+                        })
+                    }
+                );
+
+                event.target.reset();
+
+                showMessage(
+                    "Project created successfully!"
+                );
+
+                await loadDashboard();
+
+            } catch (error) {
+
+                showMessage(
+                    "Unable to create project."
+                );
+
+                console.error(error);
+            }
+        });
+
+    /* ==================================
+       CREATE USER STORY
+    ================================== */
+
+    document.getElementById("storyForm")
+        .addEventListener("submit", async event => {
+
+            event.preventDefault();
+
+            try {
+
+                await request(
+                    API + "/stories",
+                    {
+                        method: "POST",
+
+                        body: JSON.stringify({
+
+                            projectId:
+                                document.getElementById(
+                                    "storyProject"
+                                ).value,
+
+                            title:
+                                document.getElementById(
+                                    "storyTitle"
+                                ).value,
+
+                            description:
+                                document.getElementById(
+                                    "storyDescription"
+                                ).value,
+
+                            priority:
+                                document.getElementById(
+                                    "storyPriority"
+                                ).value
+
+                        })
+                    }
+                );
+
+                event.target.reset();
+
+                showMessage(
+                    "Story created successfully!"
+                );
+
+                await loadDashboard();
+
+            } catch (error) {
+
+                showMessage(
+                    "Unable to create story."
+                );
+
+                console.error(error);
+            }
+        });
+
+    /* ==================================
+       CREATE TASK
+    ================================== */
+
+    document.getElementById("taskForm")
+        .addEventListener("submit", async event => {
+
+            event.preventDefault();
+
+            try {
+
+                await request(
+                    API + "/tasks",
+                    {
+                        method: "POST",
+
+                        body: JSON.stringify({
+
+                            storyId:
+                                document.getElementById(
+                                    "taskStory"
+                                ).value,
+
+                            title:
+                                document.getElementById(
+                                    "taskTitle"
+                                ).value,
+
+                            description:
+                                document.getElementById(
+                                    "taskDescription"
+                                ).value,
+
+                            status: "TODO",
+
+                            dueDate:
+                                document.getElementById(
+                                    "taskDueDate"
+                                ).value,
+                                assignedTo:
+                                document.getElementById(
+                                    "taskAssignee"
+                                ).value || null
+                        })
+                    }
+                );
+
+                event.target.reset();
+
+                showMessage(
+                    "Task created successfully!"
+                );
+
+                await loadDashboard();
+
+            } catch (error) {
+
+                showMessage(
+                    "Unable to create task."
+                );
+
+                console.error(error);
+            }
+        });
+
+    // INITIALIZE DASHBOARD
+
+   // AUTHENTICATION AND DASHBOARD INITIALIZATION
+
+
+async function initializeDashboard() {
+
+    try {
+
+        // Check whether the user is logged in
+        currentUser = await request(API + "/auth/me");
+
+        // Get the logged-in user's ID
+        CURRENT_USER_ID = Number(currentUser.id);
+
+        // Display the logged-in user's name
+        document.getElementById("welcomeUser").textContent =
+            "Welcome, " + currentUser.name + "!";
+
+        // Load dashboard data
+        await loadDashboard();
+
+        // Load notifications
+        await loadNotifications();
+
+        // Refresh unread count every 15 seconds
+        setInterval(loadUnreadCount, 15000);
+
+    } catch (error) {
+
+        // Redirect to login if session is invalid
+        window.location.replace("/login.html");
+
+    }
+}
+
+
+// LOGOUT FUNCTIONALITY
+document.getElementById("logoutButton")
+    .addEventListener("click", async () => {
+
+        try {
+
+            await request(API + "/auth/logout", {
+                method: "POST"
+            });
+
+            // Redirect to login after logout
+            window.location.replace("/login.html");
+
+        } catch (error) {
+
+            console.error("Logout failed:", error);
+            showMessage("Unable to logout. Please try again.");
+
+        }
+
+    });
+
+
+// Start application
+initializeDashboard();
+
+</script>
+
+</body>
+</html>
