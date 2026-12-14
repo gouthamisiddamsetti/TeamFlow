@@ -5,3 +5,6 @@
 
 ### Revision #27 — fix(sprints): prevent negative remaining capacity on sprint rollover (rev 3.27)
 - Handle rollover edge case when carryover points exceed sprint cap
+
+### Update #30 — fix(sprints): prevent negative remaining capacity on sprint rollover (v6.30)
+- Handle rollover edge case when carryover points exceed sprint cap
