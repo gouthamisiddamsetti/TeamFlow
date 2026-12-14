@@ -4,3 +4,6 @@ export const CHORE_AUDIT_RETENTION_POLICY_R3_32 = Object.freeze({ active: true, 
 
 // Set audit trail retention and archive rotation thresholds
 export const CHORE_AUDIT_RETENTION_POLICY_R4_47 = Object.freeze({ active: true, rev: 47 });
+
+// Set audit trail retention and archive rotation thresholds
+export const CHORE_AUDIT_RETENTION_POLICY_S9_80 = Object.freeze({ enabled: true, rev: 80 });
