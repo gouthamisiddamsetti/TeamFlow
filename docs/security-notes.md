@@ -5,3 +5,6 @@
 
 ### Revision #30 — fix(acl): resolve workspace admin fallback permissions on private boards (rev 3.30)
 - Verify workspace admin inherits read/write on private boards
+
+### Revision #45 — fix(acl): resolve workspace admin fallback permissions on private boards (rev 4.45)
+- Verify workspace admin inherits read/write on private boards
