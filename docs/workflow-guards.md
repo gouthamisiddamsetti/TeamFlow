@@ -11,3 +11,6 @@
 
 ### Revision #64 — fix(workflow): block recursive trigger loops in automation rules (rev 5.64)
 - Add max depth check for chained automation triggers
+
+### Update #97 — fix(workflow): block recursive trigger loops in automation rules (v10.97)
+- Add max depth check for chained automation triggers
