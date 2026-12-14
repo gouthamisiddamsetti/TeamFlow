@@ -8,3 +8,6 @@
 
 ### Revision #50 — feat(dependencies): highlight blocking upstream tasks on critical path (rev 4.50)
 - Document topological sort traversal for blocker detection
+
+### Revision #65 — feat(dependencies): highlight blocking upstream tasks on critical path (rev 5.65)
+- Document topological sort traversal for blocker detection
