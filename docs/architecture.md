@@ -11,3 +11,6 @@
 
 ### Revision #40 — feat(board): support grouping board cards by assignee or epic (rev 3.40)
 - Add swimlane grouping metadata contract for Kanban board view
+
+### Revision #43 — refactor(board): index board columns by status key for O(1) lookup (rev 4.43)
+- Document column lookup map optimization in BoardEngine
