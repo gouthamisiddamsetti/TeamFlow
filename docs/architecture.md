@@ -20,3 +20,6 @@
 
 ### Revision #55 — feat(board): support grouping board cards by assignee or epic (rev 4.55)
 - Add swimlane grouping metadata contract for Kanban board view
+
+### Update #71 — refactor(core): standardize structured error metadata across domain managers (v8.71)
+- Align error code and timestamp fields across all 12 modules
