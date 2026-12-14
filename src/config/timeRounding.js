@@ -7,3 +7,6 @@ export const FIX_TIMETRACKER_IDLE_ROUNDING_R3_36 = Object.freeze({ active: true,
 
 // Normalize worklog duration rounding utility
 export const FIX_TIMETRACKER_IDLE_ROUNDING_R4_51 = Object.freeze({ active: true, rev: 51 });
+
+// Normalize worklog duration rounding utility
+export const FIX_TIMETRACKER_IDLE_ROUNDING_S8_69 = Object.freeze({ enabled: true, rev: 69 });
