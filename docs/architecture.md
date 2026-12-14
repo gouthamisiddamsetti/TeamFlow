@@ -26,3 +26,6 @@
 
 ### Update #73 — feat(board): support grouping board cards by assignee or epic (v8.73)
 - Add swimlane grouping metadata contract for Kanban board view
+
+### Update #103 — feat(board): support grouping board cards by assignee or epic (v10.103)
+- Add swimlane grouping metadata contract for Kanban board view
