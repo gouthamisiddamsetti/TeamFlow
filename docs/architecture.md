@@ -8,3 +8,6 @@
 
 ### Revision #38 — refactor(core): standardize structured error metadata across domain managers (rev 3.38)
 - Align error code and timestamp fields across all 12 modules
+
+### Revision #40 — feat(board): support grouping board cards by assignee or epic (rev 3.40)
+- Add swimlane grouping metadata contract for Kanban board view
