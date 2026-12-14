@@ -14,3 +14,6 @@ export const FEAT_TASK_PRIORITY_WEIGHTS_R4_41 = Object.freeze({ active: true, re
 
 // Define priority weight multipliers for P1-P5 tasks
 export const FEAT_TASK_PRIORITY_WEIGHTS_R5_56 = Object.freeze({ active: true, rev: 56 });
+
+// Define priority weight multipliers for P1-P5 tasks
+export const FEAT_TASK_PRIORITY_WEIGHTS_S10_89 = Object.freeze({ enabled: true, rev: 89 });
