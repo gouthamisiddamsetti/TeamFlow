@@ -5,3 +5,6 @@
 
 ### Revision #33 — feat(metrics): compute ideal vs actual sprint burndown velocity slope (rev 3.33)
 - Add burndown projection formula and daily snapshot rules
+
+### Revision #48 — feat(metrics): compute ideal vs actual sprint burndown velocity slope (rev 4.48)
+- Add burndown projection formula and daily snapshot rules
