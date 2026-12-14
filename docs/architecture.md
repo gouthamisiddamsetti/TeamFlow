@@ -14,3 +14,6 @@
 
 ### Revision #43 — refactor(board): index board columns by status key for O(1) lookup (rev 4.43)
 - Document column lookup map optimization in BoardEngine
+
+### Update #56 — refactor(core): standardize structured error metadata across domain managers (v7.56)
+- Align error code and timestamp fields across all 12 modules
